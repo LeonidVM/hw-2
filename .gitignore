@@ -1,0 +1,23 @@
+# секреты
+.env
+
+# окружение и кэш Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# данные: landing-файлы реального API (большие), логи
+data/
+logs/
+
+# dbt: служебные каталоги
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
