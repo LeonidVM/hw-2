@@ -1,0 +1,25 @@
+name: gbif_dwh
+version: "1.0.0"
+config-version: 2
+profile: gbif_dwh
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+# Все объекты dbt создаются в схеме dds (schema в profiles.yml).
+models:
+  gbif_dwh:
+    staging:
+      +materialized: view      # тонкий слой поверх источника, данные не копирует
+    dds:
+      +materialized: table     # по умолчанию; fct_occurrence переопределяет на incremental
+
+seeds:
+  gbif_dwh:
+    region_map:
+      +column_types:
+        state_province: text
+        region_ru: text
+        is_russia: boolean

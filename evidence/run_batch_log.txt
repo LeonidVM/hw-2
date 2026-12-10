@@ -1,0 +1,90 @@
+Запускаю DAG gbif_felidae_incremental: run_id=hw2__demo-2026-12-01__20261210T200951
+Параметры: {"source": "file", "batch_file": "sample_data/demo-2026-12-01.jsonl.gz"}
+  состояние: queued   задач завершено: 0/11     состояние: running  задач завершено: 5/11     состояние: running  задач завершено: 7/11     состояние: running  задач завершено: 9/11     состояние: success  задач завершено: 11/11   
+
+Задачи запуска hw2__demo-2026-12-01__20261210T200951:
+ensure_schema        success
+extract_to_landing   success
+load_raw             success
+dq_batch             success
+merge_ods            success
+dq_ods               success
+dbt_seed             success
+dbt_snapshot         success
+dbt_run              success
+dbt_test             success
+finalize_batch       success
+
+ИТОГ: success
+Запускаю DAG gbif_felidae_incremental: run_id=hw2__demo-2026-12-08__20261210T201102
+Параметры: {"source": "file", "batch_file": "sample_data/demo-2026-12-08.jsonl.gz"}
+  состояние: running  задач завершено: 0/11     состояние: running  задач завершено: 6/11     состояние: running  задач завершено: 8/11     состояние: success  задач завершено: 11/11   
+
+Задачи запуска hw2__demo-2026-12-08__20261210T201102:
+ensure_schema        success
+extract_to_landing   success
+load_raw             success
+dq_batch             success
+merge_ods            success
+dq_ods               success
+dbt_seed             success
+dbt_snapshot         success
+dbt_run              success
+dbt_test             success
+finalize_batch       success
+
+ИТОГ: success
+Запускаю DAG gbif_felidae_incremental: run_id=hw2__demo-2026-12-08__20261210T201123
+Параметры: {"source": "file", "batch_file": "sample_data/demo-2026-12-08.jsonl.gz"}
+  состояние: queued   задач завершено: 0/11     состояние: running  задач завершено: 5/11     состояние: running  задач завершено: 8/11     состояние: success  задач завершено: 11/11   
+
+Задачи запуска hw2__demo-2026-12-08__20261210T201123:
+ensure_schema        success
+extract_to_landing   success
+load_raw             success
+dq_batch             success
+merge_ods            success
+dq_ods               success
+dbt_seed             success
+dbt_snapshot         success
+dbt_run              success
+dbt_test             success
+finalize_batch       success
+
+ИТОГ: success
+Запускаю DAG gbif_felidae_incremental: run_id=hw2__demo-2026-12-15-broken__20261210T201142
+Параметры: {"source": "file", "batch_file": "sample_data/demo-2026-12-15-broken.jsonl.gz"}
+  состояние: queued   задач завершено: 0/11     состояние: running  задач завершено: 6/11     состояние: failed   задач завершено: 11/11   
+
+Задачи запуска hw2__demo-2026-12-15-broken__20261210T201142:
+ensure_schema        success
+extract_to_landing   success
+load_raw             success
+dq_batch             failed
+merge_ods            upstream_failed
+dq_ods               upstream_failed
+dbt_seed             upstream_failed
+dbt_snapshot         upstream_failed
+dbt_run              upstream_failed
+dbt_test             upstream_failed
+finalize_batch       upstream_failed
+
+ИТОГ: failed (подробности — в логах задачи в UI: http://localhost:8080)
+Запускаю DAG gbif_felidae_incremental: run_id=hw2__api__20261210T201404
+Параметры: {"source": "api"}
+  состояние: queued   задач завершено: 0/11     состояние: running  задач завершено: 1/11     состояние: running  задач завершено: 1/11     состояние: running  задач завершено: 1/11     состояние: running  задач завершено: 1/11     состояние: running  задач завершено: 1/11     состояние: running  задач завершено: 6/11     состояние: running  задач завершено: 8/11     состояние: success  задач завершено: 11/11   
+
+Задачи запуска hw2__api__20261210T201404:
+ensure_schema        success
+extract_to_landing   success
+load_raw             success
+dq_batch             success
+merge_ods            success
+dq_ods               success
+dbt_seed             success
+dbt_snapshot         success
+dbt_run              success
+dbt_test             success
+finalize_batch       success
+
+ИТОГ: success

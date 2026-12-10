@@ -1,0 +1,13 @@
+# Подключение берётся из переменных окружения контейнера (см. docker-compose.yml и .env).
+gbif_dwh:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DWH_HOST') }}"
+      port: "{{ env_var('DWH_PORT', '5432') | as_number }}"
+      user: "{{ env_var('DWH_USER') }}"
+      password: "{{ env_var('DWH_PASSWORD') }}"
+      dbname: "{{ env_var('DWH_DB') }}"
+      schema: dds
+      threads: 2

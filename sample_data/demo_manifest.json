@@ -1,0 +1,71 @@
+{
+  "seed": {
+    "source": "https://api.gbif.org/v1/occurrence/search?taxonKey=9703&country=RU&hasCoordinate=true&occurrenceStatus=PRESENT&limit=300",
+    "records": 300,
+    "key_min": 5938164064,
+    "key_max": 6935017605
+  },
+  "batches": {
+    "demo-2026-12-01": 285,
+    "demo-2026-12-08": 297,
+    "demo-2026-12-15-broken": 20
+  },
+  "changes_demo_01_to_02": {
+    "new_late_arrivals": [
+      6399645547,
+      6400793785,
+      6413025434,
+      6431324413,
+      6469775159,
+      6469867038,
+      6470610466,
+      6498450384,
+      6519402344,
+      6520578747,
+      6551883417,
+      6907463599,
+      6934038738,
+      6934583411,
+      6935017605
+    ],
+    "changed_species_reidentified": [
+      5938164064,
+      5938489575
+    ],
+    "changed_state_province_filled": [
+      6129846714,
+      6129885521
+    ],
+    "deleted_in_source": [
+      6129888135,
+      6129945740,
+      6130068463
+    ],
+    "quarantine_bad_latitude": [
+      6130069416
+    ],
+    "quarantine_missing_scientific_name": [
+      6130093846
+    ]
+  },
+  "expected_ods_after_demo_02": {
+    "inserted": 15,
+    "updated": 4,
+    "deleted": 3,
+    "quarantined": 2,
+    "unchanged": 276,
+    "ods_rows_total": 300,
+    "ods_rows_active": 297
+  },
+  "expected_on_repeat_of_demo_02": {
+    "inserted": 0,
+    "updated": 0,
+    "deleted": 0
+  },
+  "expected_demo_15_broken": "dq_batch -> FAILED (snapshot_not_shrunk), ODS не меняется",
+  "sha256": {
+    "demo-2026-12-01": "ba7ccc551b3675855e660597a2b11e312ced1eb38f01c206e9f3fb9634abbde7",
+    "demo-2026-12-08": "9997364ce9cd0db78e478fba8c265c249064e10ce67f3f4b6e1755b19232cf12",
+    "demo-2026-12-15-broken": "8979aa0398ca47f48384305cf9ead70cd699127c579706d3bdb873bdaa60f174"
+  }
+}

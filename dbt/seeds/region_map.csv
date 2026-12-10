@@ -1,0 +1,100 @@
+state_province,region_ru,is_russia
+Moscow City,Москва,true
+Moskow City,Москва,true
+Moskva,Московская область,true
+Moscow Region,Московская область,true
+City of St. Petersburg,Санкт-Петербург,true
+Leningrad,Ленинградская область,true
+Leningrad oblast,Ленинградская область,true
+Viipurin lääni,Ленинградская область,true
+Kursk,Курская область,true
+Tver',Тверская область,true
+Zabaykalyskiy kray,Забайкальский край,true
+Zabaykal'ye,Забайкальский край,true
+Primor'ye,Приморский край,true
+Ivanovo,Ивановская область,true
+Khabarovsk,Хабаровский край,true
+Krasnodar,Краснодарский край,true
+Respublika Altay,Республика Алтай,true
+Gorno-Altay,Республика Алтай,true
+Altay,Алтайский край,true
+Udmurt,Удмуртская Республика,true
+Chelyabinsk,Челябинская область,true
+Nizhegorod,Нижегородская область,true
+Bryansk,Брянская область,true
+Bashkortostan,Республика Башкортостан,true
+Dagestan,Республика Дагестан,true
+Samara,Самарская область,true
+Vladimir,Владимирская область,true
+Voronezh,Воронежская область,true
+Kirov,Кировская область,true
+Respublika Tyva,Республика Тыва,true
+Tuva,Республика Тыва,true
+Novgorod,Новгородская область,true
+Mariy-El,Республика Марий Эл,true
+Novosibirsk,Новосибирская область,true
+Karelia,Республика Карелия,true
+Tula,Тульская область,true
+Kaliningrad,Калининградская область,true
+Kaluga,Калужская область,true
+Tatarstan,Республика Татарстан,true
+Respublika Buryatiya,Республика Бурятия,true
+Buryat,Республика Бурятия,true
+Yaroslavl',Ярославская область,true
+Yevrey,Еврейская автономная область,true
+Omsk,Омская область,true
+Ryazan',Рязанская область,true
+Volgograd,Волгоградская область,true
+Pskov,Псковская область,true
+Rostov,Ростовская область,true
+Rostovskaya Oblast',Ростовская область,true
+Karachay-Cherkess,Карачаево-Черкесская Республика,true
+Stavropol',Ставропольский край,true
+Stavropol'skaya,Ставропольский край,true
+Stavropol,Ставропольский край,true
+Sverdlovsk,Свердловская область,true
+Belgorod,Белгородская область,true
+Orel,Орловская область,true
+Kabardin-Balkar,Кабардино-Балкарская Республика,true
+Kemerovo,Кемеровская область,true
+Penza,Пензенская область,true
+Tyumen',Тюменская область,true
+Amur,Амурская область,true
+Irkutsk,Иркутская область,true
+Orenburg,Оренбургская область,true
+Astrakhan',Астраханская область,true
+Astrahanskaya oblasty,Астраханская область,true
+Kalmyk,Республика Калмыкия,true
+Respublika Kalmykiya,Республика Калмыкия,true
+Lipetsk,Липецкая область,true
+Smolensk,Смоленская область,true
+Chuvash,Чувашская Республика,true
+Mordovia,Республика Мордовия,true
+Tambov,Тамбовская область,true
+Khanty-Mansiy,Ханты-Мансийский автономный округ — Югра,true
+Ul'yanovsk,Ульяновская область,true
+Vologda,Вологодская область,true
+Kamchatka,Камчатский край,true
+Krasnoyarsk,Красноярский край,true
+Krasnoyarsk Krai,Красноярский край,true
+Perm',Пермский край,true
+Adygey,Республика Адыгея,true
+Arkhangel'sk,Архангельская область,true
+Chechnya,Чеченская Республика,true
+Kurgan,Курганская область,true
+Tomsk,Томская область,true
+Ingush,Республика Ингушетия,true
+Komi,Республика Коми,true
+Kostroma,Костромская область,true
+Murmansk,Мурманская область,true
+North Ossetia,Республика Северная Осетия — Алания,true
+Respublika Saha (Jakutija),Республика Саха (Якутия),true
+Sakha,Республика Саха (Якутия),true
+Sakhalin,Сахалинская область,true
+Saratov,Саратовская область,true
+Khakass,Республика Хакасия,true
+Yamal-Nenets,Ямало-Ненецкий автономный округ,true
+Uvs,Увс (Монголия),false
+Bayan-Ulegeyskiy aymak,Баян-Улгий (Монголия),false
+Hovsgol,Хувсгел (Монголия),false
+Etelä-Karjala,Южная Карелия (Финляндия),false

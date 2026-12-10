@@ -1,0 +1,67 @@
+=== 1. Журнал пакетов (meta.batch_log) — прогресс инкремента ===
+    batch_id     | batch_date | source | runs | status  | applied | raw_rows | ins | upd | del | same | quar |    sha256    
+-----------------+------------+--------+------+---------+---------+----------+-----+-----+-----+------+------+--------------
+ demo-2026-12-01 | 2026-12-01 | file   |    1 | success | t       |      285 | 285 |   0 |   0 |    0 |    0 | ba7ccc551b36
+(1 row)
+
+
+=== 1a. История запусков (meta.batch_runs): первый запуск и повторы рядом ===
+       at       |    batch_id     | merge_status | raw_rows | ins | upd | del | same | quar | ods_total | ods_active 
+----------------+-----------------+--------------+----------+-----+-----+-----+------+------+-----------+------------
+ 12-10 12:09:59 | demo-2026-12-01 | applied      |      285 | 285 |   0 |   0 |    0 |    0 |       285 |        285
+(1 row)
+
+
+=== 2. RAW: строк по пакетам (повтор пакета не удваивает строки) ===
+    batch_id     | rows | unique_keys 
+-----------------+------+-------------
+ demo-2026-12-01 |  285 |         285
+(1 row)
+
+
+=== 3. ODS: текущее состояние и уникальность ключа ===
+ total_rows | unique_keys | duplicate_keys | active | soft_deleted | active_domestic_cats 
+------------+-------------+----------------+--------+--------------+----------------------
+        285 |         285 |              0 |    285 |            0 |                  263
+(1 row)
+
+
+=== 4. ODS-карантин по пакетам и причинам ===
+ batch_id | reason | records 
+----------+--------+---------
+(0 rows)
+
+
+=== 5. DDS (dbt): строк в моделях ===
+              object              | rows | duplicate_keys 
+----------------------------------+------+----------------
+ dds.fct_occurrence               |  285 |              0
+ dds.dim_taxon                    |    6 |              0
+ dds.occurrence_scd2 (все версии) |  285 |              ∅
+ dds.occurrence_scd2 (актуальные) |  285 |              0
+(4 rows)
+
+
+=== 6. SCD2: наблюдения с несколькими версиями (изменения и удаления) ===
+ occurrence_id | species | state_province | is_deleted | valid_from | valid_to 
+---------------+---------+----------------+------------+------------+----------
+(0 rows)
+
+
+=== 7. Проверки качества последнего запуска каждого пакета (meta.dq_results) ===
+    batch_id     | stage |          check_name          | severity | violations | result |                                details                                 
+-----------------+-------+------------------------------+----------+------------+--------+------------------------------------------------------------------------
+ demo-2026-12-01 | batch | batch_not_empty              | critical |          0 | OK     | 285 строк в пакете
+ demo-2026-12-01 | batch | snapshot_not_shrunk          | critical |          0 | OK     | в пакете 285, в прошлом применённом (—) —, допустимое сокращение 50 пр
+ demo-2026-12-01 | batch | quarantine_share_max_10pct   | critical |          0 | OK     | 0 из 285 записей не проходят обязательные правила
+ demo-2026-12-01 | batch | quarantined_records          | warning  |          0 | OK     | нет
+ demo-2026-12-01 | ods   | ods_pk_unique                | critical |          0 | OK     | дублей occurrence_id
+ demo-2026-12-01 | ods   | ods_required_not_null        | critical |          0 | OK     | строк с NULL в обязательных полях
+ demo-2026-12-01 | ods   | ods_coordinates_in_range     | critical |          0 | OK     | строк с координатами вне диапазона
+ demo-2026-12-01 | ods   | ods_iucn_category_allowed    | critical |          0 | OK     | нет недопустимых
+ demo-2026-12-01 | ods   | ods_batch_applied_completely | critical |          0 | OK     | годных записей пакета без актуальной строки в ODS
+ demo-2026-12-01 | ods   | ods_basis_of_record_known    | warning  |          0 | OK     | все известны
+ demo-2026-12-01 | ods   | ods_outside_russia_bbox      | warning  |          0 | OK     | активных записей вне прямоугольника России (ошибки координат в источни
+ demo-2026-12-01 | ods   | ods_event_date_not_in_future | warning  |          0 | OK     | записей с датой наблюдения позже даты среза
+(12 rows)
+

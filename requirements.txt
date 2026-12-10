@@ -1,0 +1,5 @@
+# Зависимости, которые доустанавливаются в образ (см. Dockerfile), — в отдельный venv для dbt.
+# Всё остальное (requests, psycopg2, apache-airflow-providers-postgres) уже есть
+# в официальном образе apache/airflow:2.10.5-python3.11.
+dbt-core==1.9.*
+dbt-postgres==1.9.*

@@ -1,0 +1,123 @@
+=== 1. Журнал пакетов (meta.batch_log) — прогресс инкремента ===
+        batch_id        | batch_date | source | runs |      status      | applied | raw_rows | ins  | upd | del | same | quar |    sha256    
+------------------------+------------+--------+------+------------------+---------+----------+------+-----+-----+------+------+--------------
+ demo-2026-12-01        | 2026-12-01 | file   |    1 | success          | t       |      285 |  285 |   0 |   0 |    0 |    0 | ba7ccc551b36
+ demo-2026-12-08        | 2026-12-08 | file   |    2 | success          | t       |      297 |    0 |   0 |   0 |  295 |    2 | 9997364ce9cd
+ api-2026-12-10         | 2026-12-10 | api    |    1 | success          | t       |     5219 | 4919 |   3 |   0 |  297 |    0 | 9ed6a2b86a7a
+ demo-2026-12-15-broken | 2026-12-15 | file   |    1 | failed: dq_batch | f       |       20 |    ∅ |   ∅ |   ∅ |    ∅ |    ∅ | 8979aa0398ca
+(4 rows)
+
+
+=== 1a. История запусков (meta.batch_runs): первый запуск и повторы рядом ===
+       at       |    batch_id     | merge_status | raw_rows | ins  | upd | del | same | quar | ods_total | ods_active 
+----------------+-----------------+--------------+----------+------+-----+-----+------+------+-----------+------------
+ 12-10 12:09:59 | demo-2026-12-01 | applied      |      285 |  285 |   0 |   0 |    0 |    0 |       285 |        285
+ 12-10 12:11:08 | demo-2026-12-08 | applied      |      297 |   15 |   4 |   3 |  276 |    2 |       300 |        297
+ 12-10 12:11:30 | demo-2026-12-08 | applied      |      297 |    0 |   0 |   0 |  295 |    2 |       300 |        297
+ 12-10 12:14:37 | api-2026-12-10  | applied      |     5219 | 4919 |   3 |   0 |  297 |    0 |      5219 |       5219
+(4 rows)
+
+
+=== 2. RAW: строк по пакетам (повтор пакета не удваивает строки) ===
+        batch_id        | rows | unique_keys 
+------------------------+------+-------------
+ api-2026-12-10         | 5219 |        5219
+ demo-2026-12-01        |  285 |         285
+ demo-2026-12-08        |  297 |         297
+ demo-2026-12-15-broken |   20 |          20
+(4 rows)
+
+
+=== 3. ODS: текущее состояние и уникальность ключа ===
+ total_rows | unique_keys | duplicate_keys | active | soft_deleted | active_domestic_cats 
+------------+-------------+----------------+--------+--------------+----------------------
+       5219 |        5219 |              0 |   5219 |            0 |                 3859
+(1 row)
+
+
+=== 4. ODS-карантин по пакетам и причинам ===
+    batch_id     |          reason          | records 
+-----------------+--------------------------+---------
+ demo-2026-12-08 | coordinates_out_of_range |       1
+ demo-2026-12-08 | missing_scientific_name  |       1
+(2 rows)
+
+
+=== 5. DDS (dbt): строк в моделях ===
+              object              | rows | duplicate_keys 
+----------------------------------+------+----------------
+ dds.fct_occurrence               | 5219 |              0
+ dds.dim_taxon                    |   19 |              0
+ dds.occurrence_scd2 (все версии) | 5229 |              ∅
+ dds.occurrence_scd2 (актуальные) | 5219 |              0
+(4 rows)
+
+
+=== 6. SCD2: наблюдения с несколькими версиями (изменения и удаления) ===
+ occurrence_id |     species      | state_province | is_deleted | valid_from |  valid_to  
+---------------+------------------+----------------+------------+------------+------------
+    5938164064 | Felis silvestris | Tver'          | f          | 2026-12-01 | 2026-12-08
+    5938164064 | Felis catus      | Tver'          | f          | 2026-12-08 | актуальная
+    5938489575 | Felis silvestris | Moskva         | f          | 2026-12-01 | 2026-12-08
+    5938489575 | Felis catus      | Moskva         | f          | 2026-12-08 | актуальная
+    6129846714 | Felis catus      | ∅              | f          | 2026-12-01 | 2026-12-08
+    6129846714 | Felis catus      | Kursk          | f          | 2026-12-08 | актуальная
+    6129885521 | Felis catus      | ∅              | f          | 2026-12-01 | 2026-12-08
+    6129885521 | Felis catus      | Kursk          | f          | 2026-12-08 | актуальная
+    6129888135 | Felis catus      | Tula           | f          | 2026-12-01 | 2026-12-08
+    6129888135 | Felis catus      | Tula           | t          | 2026-12-08 | 2026-12-10
+    6129888135 | Felis catus      | Tula           | f          | 2026-12-10 | актуальная
+    6129945740 | Felis catus      | Kursk          | f          | 2026-12-01 | 2026-12-08
+    6129945740 | Felis catus      | Kursk          | t          | 2026-12-08 | 2026-12-10
+    6129945740 | Felis catus      | Kursk          | f          | 2026-12-10 | актуальная
+    6130068463 | Felis catus      | Kursk          | f          | 2026-12-01 | 2026-12-08
+    6130068463 | Felis catus      | Kursk          | t          | 2026-12-08 | 2026-12-10
+    6130068463 | Felis catus      | Kursk          | f          | 2026-12-10 | актуальная
+(17 rows)
+
+
+=== 7. Проверки качества последнего запуска каждого пакета (meta.dq_results) ===
+        batch_id        | stage |          check_name          | severity | violations | result |                                details                                 
+------------------------+-------+------------------------------+----------+------------+--------+------------------------------------------------------------------------
+ api-2026-12-10         | batch | batch_not_empty              | critical |          0 | OK     | 5219 строк в пакете
+ api-2026-12-10         | batch | snapshot_not_shrunk          | critical |          0 | OK     | в пакете 5219, в прошлом применённом (demo-2026-12-08) 297, допустимое
+ api-2026-12-10         | batch | quarantine_share_max_10pct   | critical |          0 | OK     | 0 из 5219 записей не проходят обязательные правила
+ api-2026-12-10         | batch | quarantined_records          | warning  |          0 | OK     | нет
+ api-2026-12-10         | ods   | ods_pk_unique                | critical |          0 | OK     | дублей occurrence_id
+ api-2026-12-10         | ods   | ods_required_not_null        | critical |          0 | OK     | строк с NULL в обязательных полях
+ api-2026-12-10         | ods   | ods_coordinates_in_range     | critical |          0 | OK     | строк с координатами вне диапазона
+ api-2026-12-10         | ods   | ods_iucn_category_allowed    | critical |          0 | OK     | нет недопустимых
+ api-2026-12-10         | ods   | ods_batch_applied_completely | critical |          0 | OK     | годных записей пакета без актуальной строки в ODS
+ api-2026-12-10         | ods   | ods_basis_of_record_known    | warning  |          0 | OK     | все известны
+ api-2026-12-10         | ods   | ods_outside_russia_bbox      | warning  |          1 | WARN   | активных записей вне прямоугольника России (ошибки координат в источни
+ api-2026-12-10         | ods   | ods_event_date_not_in_future | warning  |          0 | OK     | записей с датой наблюдения позже даты среза
+ demo-2026-12-01        | batch | batch_not_empty              | critical |          0 | OK     | 285 строк в пакете
+ demo-2026-12-01        | batch | snapshot_not_shrunk          | critical |          0 | OK     | в пакете 285, в прошлом применённом (—) —, допустимое сокращение 50 пр
+ demo-2026-12-01        | batch | quarantine_share_max_10pct   | critical |          0 | OK     | 0 из 285 записей не проходят обязательные правила
+ demo-2026-12-01        | batch | quarantined_records          | warning  |          0 | OK     | нет
+ demo-2026-12-01        | ods   | ods_pk_unique                | critical |          0 | OK     | дублей occurrence_id
+ demo-2026-12-01        | ods   | ods_required_not_null        | critical |          0 | OK     | строк с NULL в обязательных полях
+ demo-2026-12-01        | ods   | ods_coordinates_in_range     | critical |          0 | OK     | строк с координатами вне диапазона
+ demo-2026-12-01        | ods   | ods_iucn_category_allowed    | critical |          0 | OK     | нет недопустимых
+ demo-2026-12-01        | ods   | ods_batch_applied_completely | critical |          0 | OK     | годных записей пакета без актуальной строки в ODS
+ demo-2026-12-01        | ods   | ods_basis_of_record_known    | warning  |          0 | OK     | все известны
+ demo-2026-12-01        | ods   | ods_outside_russia_bbox      | warning  |          0 | OK     | активных записей вне прямоугольника России (ошибки координат в источни
+ demo-2026-12-01        | ods   | ods_event_date_not_in_future | warning  |          0 | OK     | записей с датой наблюдения позже даты среза
+ demo-2026-12-08        | batch | batch_not_empty              | critical |          0 | OK     | 297 строк в пакете
+ demo-2026-12-08        | batch | snapshot_not_shrunk          | critical |          0 | OK     | в пакете 297, в прошлом применённом (demo-2026-12-01) 285, допустимое 
+ demo-2026-12-08        | batch | quarantine_share_max_10pct   | critical |          0 | OK     | 2 из 297 записей не проходят обязательные правила
+ demo-2026-12-08        | batch | quarantined_records          | warning  |          2 | WARN   | coordinates_out_of_range, missing_scientific_name
+ demo-2026-12-08        | ods   | ods_pk_unique                | critical |          0 | OK     | дублей occurrence_id
+ demo-2026-12-08        | ods   | ods_required_not_null        | critical |          0 | OK     | строк с NULL в обязательных полях
+ demo-2026-12-08        | ods   | ods_coordinates_in_range     | critical |          0 | OK     | строк с координатами вне диапазона
+ demo-2026-12-08        | ods   | ods_iucn_category_allowed    | critical |          0 | OK     | нет недопустимых
+ demo-2026-12-08        | ods   | ods_batch_applied_completely | critical |          0 | OK     | годных записей пакета без актуальной строки в ODS
+ demo-2026-12-08        | ods   | ods_basis_of_record_known    | warning  |          0 | OK     | все известны
+ demo-2026-12-08        | ods   | ods_outside_russia_bbox      | warning  |          0 | OK     | активных записей вне прямоугольника России (ошибки координат в источни
+ demo-2026-12-08        | ods   | ods_event_date_not_in_future | warning  |          0 | OK     | записей с датой наблюдения позже даты среза
+ demo-2026-12-15-broken | batch | batch_not_empty              | critical |          0 | OK     | 20 строк в пакете
+ demo-2026-12-15-broken | batch | snapshot_not_shrunk          | critical |        277 | FAIL   | в пакете 20, в прошлом применённом (demo-2026-12-08) 297, допустимое с
+ demo-2026-12-15-broken | batch | quarantine_share_max_10pct   | critical |          0 | OK     | 2 из 20 записей не проходят обязательные правила
+ demo-2026-12-15-broken | batch | quarantined_records          | warning  |          2 | WARN   | coordinates_out_of_range, missing_scientific_name
+(40 rows)
+

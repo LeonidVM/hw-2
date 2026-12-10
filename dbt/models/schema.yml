@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_ods__occurrence
+    description: Staging-представление над ods.occurrence (view)
+    columns:
+      - name: occurrence_id
+        data_tests: [unique, not_null]
+      - name: taxon_name
+        data_tests: [not_null]
+
+  - name: dim_taxon
+    description: Справочник таксонов (table), 1 строка = 1 таксон
+    columns:
+      - name: taxon_id
+        data_tests: [unique, not_null]
+      - name: taxon_name
+        data_tests: [unique, not_null]
+      - name: iucn_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["EX", "EW", "CR", "EN", "VU", "NT", "LC", "DD", "NE"]
+
+  - name: fct_occurrence
+    description: Наблюдения детального слоя (incremental), 1 строка = 1 occurrence_id
+    columns:
+      - name: occurrence_id
+        data_tests: [unique, not_null]
+      - name: taxon_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_taxon')
+              field: taxon_id
+      - name: latitude
+        data_tests: [not_null]
+      - name: longitude
+        data_tests: [not_null]
+
+  - name: occurrence_history
+    description: SCD2-история наблюдений (view над snapshot occurrence_scd2)
+    columns:
+      - name: version_id
+        data_tests: [unique, not_null]
+      - name: occurrence_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+
+seeds:
+  - name: region_map
+    description: Справочник написаний регионов GBIF -> регион РФ (или зарубежный)
+    columns:
+      - name: state_province
+        data_tests: [unique, not_null]
